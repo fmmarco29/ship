@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
-import torch
-import torch.nn as nn
+try:
+    import torch
+    import torch.nn as nn
+except ImportError:
+    torch = None
+    nn = object
 import numpy as np
 from typing import Optional
 
@@ -114,8 +118,7 @@ class HullSurrogate:
 
         Returns dict with Cd, Cl, Cp.
         """
-        vec = np.array([[params.get(k, 0.0) for k in self.PARAM_NAMES]]]
-, dtype=float)
+        vec = np.array([[params.get(k, 0.0) for k in self.PARAM_NAMES]], dtype=float)
         pred = self.predict(vec)[0]
         return {"Cd": float(pred[0]), "Cl": float(pred[1]), "Cp": 0.0}
 
